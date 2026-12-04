@@ -1,0 +1,17 @@
+.rule-navigation button[aria-expanded="true"] .fa-angle-down {
+    transform: rotate(180deg);
+}
+
+@media (min-width: 768px) {
+    .rule-navigation {
+        /* Leave space for the fixed header and the theme's content margin. */
+        --rule-navigation-top: calc(3.5rem + 20px);
+        position: sticky;
+        top: var(--rule-navigation-top);
+    }
+
+    .rule-navigation-groups {
+        max-height: calc(100dvh - var(--rule-navigation-top) - 1rem);
+        overflow-y: auto;
+    }
+}
