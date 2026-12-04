@@ -1,0 +1,33 @@
+<nav class="rule-navigation navbar-expand-md d-print-none mb-3" aria-label="Все правила">
+    {# The theme's ScrollSpy targets .bs-sidebar and cannot resolve numeric fragments. #}
+    <div class="bs-sidebar d-md-none">
+        <button class="btn btn-outline-secondary d-flex justify-content-between align-items-center w-100 mb-2"
+                type="button" data-bs-toggle="collapse" data-bs-target="#rule-navigation-groups"
+                aria-controls="rule-navigation-groups" aria-expanded="false">
+            Все правила <span class="fa fa-angle-down" aria-hidden="true"></span>
+        </button>
+    </div>
+    <div id="rule-navigation-groups" class="navbar-collapse collapse">
+        <ul class="rule-navigation-groups card bg-body-tertiary list-unstyled w-100 mb-0 py-2">
+            {% for group in page.parent.children if group.is_page %}
+                {% set current = group == page %}
+                <li{% if not loop.first %} class="mt-2 border-top pt-2"{% endif %}>
+                    <a class="d-block fw-semibold px-3 py-1{% if current %} bg-body-secondary{% endif %}"
+                       href="{{ group.url | url | e }}"{% if current %} aria-current="page"{% endif %}>{{ group.title | e }}</a>
+                    <ul class="nav flex-column">
+                        {% for heading in group.toc %}
+                            {% for rule in heading.children %}
+                                {% set number = rule.title.split('.', 1)[0] %}
+                                {% if number.startswith('П') and number[1:].isdigit() %}
+                                    <li class="nav-item">
+                                        <a class="nav-link py-1" href="{% if not current %}{{ group.url | url | e }}{% endif %}{{ rule.url | e }}">{{ rule.title | e }}</a>
+                                    </li>
+                                {% endif %}
+                            {% endfor %}
+                        {% endfor %}
+                    </ul>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</nav>
